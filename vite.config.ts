@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     return {
+      // Automatically uses '/' on Vercel and '/YOUR_REPO_NAME/' on GitHub Pages
+      base: process.env.VERCEL ? '/' : '/YOUR_REPO_NAME/',
       server: {
         port: 3000,
         host: '0.0.0.0',
